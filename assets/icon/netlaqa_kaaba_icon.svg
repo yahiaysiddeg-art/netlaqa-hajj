@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#148668"/>
+      <stop offset="55%" stop-color="#0D634C"/>
+      <stop offset="100%" stop-color="#063428"/>
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6DC92"/>
+      <stop offset="50%" stop-color="#E0B454"/>
+      <stop offset="100%" stop-color="#B9872C"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6E2A6" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#C89535" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="pinStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7E3A8"/>
+      <stop offset="100%" stop-color="#C99636"/>
+    </linearGradient>
+    <linearGradient id="kaabaTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#303835"/>
+      <stop offset="100%" stop-color="#1A201E"/>
+    </linearGradient>
+    <linearGradient id="kaabaLeft" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222826"/>
+      <stop offset="100%" stop-color="#0D1110"/>
+    </linearGradient>
+    <linearGradient id="kaabaRight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141817"/>
+      <stop offset="100%" stop-color="#060808"/>
+    </linearGradient>
+    <radialGradient id="haloGlow" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#F3D88B" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#148668" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#063428" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#021912" flood-opacity="0.52"/>
+    </filter>
+  </defs>
+
+  <!-- Full bleed solid emerald background (zero alpha for iOS App Store compliance) -->
+  <rect x="0" y="0" width="1024" height="1024" fill="url(#bgGrad)"/>
+  <circle cx="512" cy="480" r="390" fill="url(#haloGlow)"/>
+
+  <!-- Subtle sacred geometric 8-point rosette halo -->
+  <g transform="translate(512 480)" opacity="0.14" stroke="#F4DC94" stroke-width="2.5" fill="none">
+    <rect x="-252" y="-252" width="504" height="504" rx="28"/>
+    <rect x="-252" y="-252" width="504" height="504" rx="28" transform="rotate(45)"/>
+    <circle r="332" stroke-dasharray="6 10" stroke-width="2"/>
+  </g>
+
+  <!-- Outer guiding compass ring & top directional arrow (meeting + Hajj guidance) -->
+  <circle cx="512" cy="480" r="286" fill="none" stroke="url(#goldSoft)" stroke-width="7" opacity="0.34"/>
+  <!-- North compass chevron -->
+  <path d="M512 150 L538 198 L512 185 L486 198 Z" fill="url(#goldGrad)"/>
+
+  <!-- Two subtle meeting-point arcs at bottom welcoming pilgrims together (تحية الكعبة) -->
+  <path d="M242 532 C258 686, 372 788, 512 830 C652 788, 766 686, 782 532"
+        fill="none" stroke="url(#pinStroke)" stroke-width="14" stroke-linecap="round" opacity="0.92"/>
+  <circle cx="512" cy="832" r="14" fill="url(#goldGrad)"/>
+  <circle cx="242" cy="518" r="10" fill="url(#goldGrad)"/>
+  <circle cx="782" cy="518" r="10" fill="url(#goldGrad)"/>
+
+  <!-- Grounded soft shadow & golden marble Mataf ring directly beneath Kaaba -->
+  <ellipse cx="512" cy="642" rx="228" ry="60" fill="none" stroke="url(#goldSoft)" stroke-width="4" opacity="0.46"/>
+  <ellipse cx="512" cy="648" rx="198" ry="52" fill="#031B14" opacity="0.52"/>
+
+  <!-- Stylized Architectural Kaaba Cube -->
+  <g filter="url(#softShadow)">
+    <!-- Top face -->
+    <polygon points="512,262 698,354 512,446 326,354" fill="url(#kaabaTop)"/>
+    <!-- Subtle inner roof border -->
+    <polygon points="512,282 666,354 512,426 358,354" fill="none" stroke="#4D5753" stroke-width="2.5" opacity="0.55"/>
+
+    <!-- Left face -->
+    <polygon points="326,354 512,446 512,676 326,584" fill="url(#kaabaLeft)"/>
+    <!-- Right face -->
+    <polygon points="512,446 698,354 698,584 512,676" fill="url(#kaabaRight)"/>
+
+    <!-- Crisp edge highlight along top rim -->
+    <polyline points="326,354 512,262 698,354" fill="none" stroke="#5D6B65" stroke-width="2.5" opacity="0.6"/>
+    <line x1="512" y1="446" x2="512" y2="676" stroke="#3B4541" stroke-width="2" opacity="0.5"/>
+
+    <!-- Kiswah Golden Belt (الحزام الذهبي) - Left face -->
+    <polygon points="326,412 512,504 512,538 326,446" fill="url(#goldGrad)"/>
+    <!-- Kiswah Golden Belt (الحزام الذهبي) - Right face -->
+    <polygon points="512,504 698,412 698,446 512,538" fill="url(#goldGrad)"/>
+
+    <!-- Fine ornamental geometric weave inside Kiswah belt -->
+    <line x1="334" y1="429" x2="504" y2="513" stroke="#6E4E13" stroke-width="3" stroke-dasharray="10 8" opacity="0.6"/>
+    <line x1="520" y1="513" x2="690" y2="429" stroke="#6E4E13" stroke-width="3" stroke-dasharray="10 8" opacity="0.6"/>
+
+    <!-- Golden belt subtle medallions -->
+    <polygon points="384,458 394,463 384,468 374,463" fill="#785614" opacity="0.5"/>
+    <polygon points="452,491 462,496 452,501 442,496" fill="#785614" opacity="0.5"/>
+    <polygon points="572,491 582,496 572,501 562,496" fill="#785614" opacity="0.5"/>
+    <polygon points="640,458 650,463 640,468 630,463" fill="#785614" opacity="0.5"/>
+
+    <!-- Kaaba Golden Door (باب الكعبة) on right face -->
+    <polygon points="562,538 614,512 614,626 562,652" fill="url(#goldGrad)"/>
+    <polygon points="570,545 606,527 606,620 570,638" fill="#8C641D" opacity="0.55"/>
+    <line x1="588" y1="536" x2="588" y2="629" stroke="#F6E2A6" stroke-width="2.5" opacity="0.75"/>
+
+    <!-- Subtle golden drape accent above door (الستارة) -->
+    <polygon points="558,480 618,450 618,504 558,534" fill="url(#goldSoft)" opacity="0.28"/>
+
+    <!-- Black Stone (الحجر الأسود) silver-framed corner accent -->
+    <path d="M512 586 C520 582, 524 589, 524 599 C524 609, 520 615, 512 619 C506 616, 504 610, 504 601 C504 593, 506 588, 512 586 Z"
+          fill="#E5C878" opacity="0.92"/>
+    <ellipse cx="514" cy="602" rx="5.5" ry="9" fill="#171C1B"/>
+  </g>
+</svg>
