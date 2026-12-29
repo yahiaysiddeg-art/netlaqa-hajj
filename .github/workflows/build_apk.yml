@@ -1,0 +1,56 @@
+name: Build and Release Android APK
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Run analysis & tests
+        run: |
+          flutter analyze
+          flutter test
+
+      - name: Build Android APK (release)
+        run: flutter build apk --release
+
+      - name: Publish Release Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "نتلاقى في الحج ${{ github.ref_name }}"
+          body: |
+            النسخة التجريبية من تطبيق **«نتلاقى في الحج»** لنظام **Android (APK)**.
+            المطور: يحي صديق بخيت ابوسارة
+          files: build/app/outputs/flutter-apk/app-release.apk
+        if: startsWith(github.ref, 'refs/tags/')
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: netlaqa-hajj-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
